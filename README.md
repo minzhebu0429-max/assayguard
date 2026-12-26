@@ -8,7 +8,7 @@ AssayGuard asks for the actual experimental unit, then checks long-form CSVs det
 
 ## Run locally
 
-Python 3.9+; no package installation, API key or network required.
+Python 3.11+ recommended; CI targets Python 3.11–3.13. No package installation, API key or network required.
 
 ```bash
 python skills/assayguard/scripts/audit.py examples/clean.csv --spec examples/design.json
