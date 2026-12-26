@@ -32,6 +32,10 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 
 无需手动改每一个表头。上传 UTF-8 CSV/TSV 后，勾选 **Map my original table to the audit schema**；选择分隔符，点 **Read source headers**，在下拉列表中明确选择每个字段对应的真实列，或录入实际确认的常量。勾选映射确认框并点 **Apply confirmed mapping**，即可下载映射后的 CSV 与追溯清单。再单独确认独立实验单位、填写实验设计，最后点击 **Audit data**。原文件不变。首次试用可直接点击 **Try guided TSV mapping (synthetic)**，载入内置[合成 TSV](examples/plate-export.tsv)与[示例映射](examples/plate-mapping.json)，自己核对并确认；工具不会自动确认独立实验单位。也可使用[命令行映射工具](docs/map-table.md)。
 
+## 96 孔板读数矩阵：按孔位转成长表
+
+[标准 96 孔 CSV/TSV 转换工具](docs/map-plate96.md)及[完整合成矩阵](examples/plate96-matrix.csv)、[孔位映射示例](examples/plate96-map.csv)已提供。明确实际孔位对应的样本、组别和技术重复；每个非空孔必须映射或说明排除理由，保留原始测量值与 96 孔追溯。转表后再审计，绝不把每孔默认当成一个独立样本。目前是独立命令行入口，尚不支持直接在网页内导入二维孔板矩阵。
+
 ## CLI / 智能助手
 
 - `python skills/assayguard/scripts/audit.py examples/problem.csv --spec examples/design.json`
