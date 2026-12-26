@@ -120,4 +120,71 @@ class WebTests(unittest.TestCase):
             self.assertTrue(report["counts_are_provisional"])
             self.assertEqual([g["candidate_n"] for g in report["group_summary"]],[1,1])
             self.assertIn("experimental_unit_unconfirmed",[f["code"] for f in report["findings"]])
+    def plate96_payload(self):
+        return {"matrix_b64":base64.b64encode((ROOT/"examples/plate96-matrix.csv").read_bytes()).decode(),
+                "map_b64":base64.b64encode((ROOT/"examples/plate96-map.csv").read_bytes()).decode(),
+                "experiment_id":"run1","analyte":"viability","unit":"absorbance",
+                "delimiter":"comma","mapping_confirmed":True}
+    def assert_plate96_error(self, payload, status=400, origin=None):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.post("/plate96",payload,origin or self.url)
+        self.assertEqual(ctx.exception.code,status)
+    def test_plate96_actual_conversion_and_audit(self):
+        payload=self.plate96_payload()
+        reply=self.post("/plate96",payload,self.url)
+        expected, manifest=web.plate96.convert(base64.b64decode(payload["matrix_b64"]),
+            base64.b64decode(payload["map_b64"]), "run1", "viability", "absorbance")
+        mapped=base64.b64decode(reply["mapped_b64"])
+        self.assertEqual(mapped,expected)
+        self.assertEqual(reply["manifest"],manifest)
+        self.assertEqual((manifest["retained"],manifest["excluded"],manifest["unplanned_blank"]),(8,1,87))
+        self.assertFalse(manifest["experimental_unit_confirmed"])
+        with self.request(mapped,{},self.url) as response:
+            audit=json.load(response)
+        self.assertEqual(audit["measurement_rows_read"],8)
+        self.assertEqual([g["candidate_n"] for g in audit["group_summary"]],[2,2])
+        self.assertIn("experimental_unit_unconfirmed",[f["code"] for f in audit["findings"]])
+        rows=list(csv.reader(io.StringIO(base64.b64decode(payload["matrix_b64"]).decode())))
+        stream=io.StringIO(newline="")
+        csv.writer(stream,delimiter="\t").writerows(rows)
+        payload.update(delimiter="tab",matrix_b64=base64.b64encode(stream.getvalue().encode()).decode())
+        self.assertEqual(base64.b64decode(self.post("/plate96",payload,self.url)["mapped_b64"]),mapped)
+    def test_plate96_mapping_confirmation(self):
+        for value in (False,1,"true",None):
+            self.assert_plate96_error(dict(self.plate96_payload(),mapping_confirmed=value))
+    def test_plate96_unassigned_nonblank(self):
+        payload=self.plate96_payload()
+        raw=base64.b64decode(payload["map_b64"]).splitlines()
+        self.assert_plate96_error(dict(payload,map_b64=base64.b64encode(b"\n".join(raw[:-1])).decode()))
+    def test_plate96_forbidden_origin_and_host(self):
+        self.assert_plate96_error(self.plate96_payload(),403,"https://example.org")
+        req=urllib.request.Request(self.url+"/plate96",data=json.dumps(self.plate96_payload()).encode(),
+                headers={"Content-Type":"application/json","Host":"example.org"})
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req)
+        self.assertEqual(ctx.exception.code,403)
+    def test_plate96_bad_payloads(self):
+        payload=self.plate96_payload()
+        for changed in ({"matrix_b64":"!"},{"map_b64":"!"},{"delimiter":"semicolon"},
+                        {"unit":1},{"unit":"x"*1025},{"experiment_id":None},{"analyte":[]},{"extra":True},
+                        {"matrix_b64":base64.b64encode(b"x"*(1024*1024+1)).decode()},
+                        {"map_b64":base64.b64encode(b"x"*(1024*1024+1)).decode()}):
+            with self.subTest(keys=list(changed)):
+                self.assert_plate96_error(dict(payload,**changed))
+        for body in (b"not json", b"null", b"["*2000+b"]"*2000, b'{"matrix_b64":"first","matrix_b64":"second"}'):
+            req=urllib.request.Request(self.url+"/plate96",data=body,
+                    headers={"Content-Type":"application/json"})
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(req)
+            self.assertEqual(ctx.exception.code,400)
+    def test_plate96_example_downloads_whitelist(self):
+        for name in ("plate96-matrix.csv","plate96-map.csv"):
+            with urllib.request.urlopen(self.url+"/"+name) as r:
+                self.assertEqual(r.read(),(ROOT/"examples"/name).read_bytes())
+                self.assertIn("text/csv",r.headers["Content-Type"])
+                self.assertEqual(r.headers["Cache-Control"],"no-store")
+                self.assertIn("attachment",r.headers["Content-Disposition"])
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(self.url+"/examples/plate96-map.csv")
+        self.assertEqual(ctx.exception.code,404)
 if __name__=="__main__": unittest.main()
