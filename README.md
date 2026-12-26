@@ -13,6 +13,7 @@ AssayGuard asks for the actual experimental unit, then checks long-form CSVs det
 ## See it in 30 seconds
 
 - **Try without installing Python:** download the [interactive example HTML](docs/quick-demo.html) using GitHub's Download raw file button and open it in your browser. It replays verified audits of bundled synthetic tables (no upload, no tracking).
+  Also available: [online English demo](https://minzhebu0429-max.github.io/assayguard/) · [在线中文演示](https://minzhebu0429-max.github.io/assayguard/quick-demo.zh-CN.html) (tested in a desktop browser; mobile not yet verified).
 - **Use in Codex:** install the complete skill folder:
 
 ```sh
