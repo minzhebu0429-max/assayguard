@@ -26,6 +26,10 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 
 数据仅发送给自己电脑上 127.0.0.1 的本地服务；无云上传、无需 API key。报告可能包含样本 ID，请按科研数据保护要求保存，不要公开未发表数据。界面目前为英文，中文说明见本文。
 
+## 使用已有 Excel 导出的表格
+
+无需手动改每一个表头。先把相关工作表另存为 UTF-8 CSV/TSV，再用[显式列映射工具](docs/map-table.md)选择对应的批次、样本、实验组、重复次数及测量值列。保留原始数据、原始导出记录号与 SHA-256 追溯信息，不自动猜测独立实验单位。
+
 ## CLI / 智能助手
 
 - `python skills/assayguard/scripts/audit.py examples/problem.csv --spec examples/design.json`

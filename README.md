@@ -31,6 +31,10 @@ Then ask: **"$assayguard Check this Excel/CSV table before I make a plot or run 
 
 The data stays with the local loopback server; no cloud upload, tracking or automatic repair. Reports may contain identifiers, so keep them private. Stop the server with Ctrl-C. The interface accepts UTF-8 CSV up to 8 MB. If you prefer a terminal, use the original CLI.
 
+## Bring your own Excel-exported CSV or TSV
+
+Use [the explicit column-mapping helper](docs/map-table.md) to map your existing Batch/Sample/Condition/Repeat columns to the audit schema. It preserves cell strings, source record numbers and a local SHA-256 manifest, refuses ambiguous mappings and creates a separate output. No native workbook reader, silent imputation, or guessed sample independence.
+
 ## Command-line usage
 
 CI targets Python 3.11–3.13.
@@ -57,4 +61,4 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 
 ## Project status
 
-Early-stage prototype; 22 core unit checks and six local HTTP interface tests cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
+Early-stage prototype; 35 local tests (22 core audit, seven table mapping and six local HTTP interface checks) cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.

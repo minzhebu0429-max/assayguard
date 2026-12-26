@@ -1,0 +1,5 @@
+Batch	Biological sample	Condition	Repeat	Absorbance
+run1	001	control	1	0.12
+run1	001	control	2	0.13
+run1	002	treated	1	0.23
+run1	002	treated	2	0.24
