@@ -28,7 +28,7 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 
 ## 使用已有 Excel 导出的表格
 
-无需手动改每一个表头。上传 UTF-8 CSV/TSV 后，勾选 **Map my original table to the audit schema**；选择分隔符，点 **Read source headers**，在下拉列表中明确选择每个字段对应的真实列，或录入实际确认的常量。勾选映射确认框并点 **Apply confirmed mapping**，即可下载映射后的 CSV 与追溯清单。再单独确认独立实验单位、填写实验设计，最后点击 **Audit data**。原文件不变。可先下载[合成 TSV](examples/plate-export.tsv)并参考[示例映射](examples/plate-mapping.json)。也可使用[命令行映射工具](docs/map-table.md)。
+无需手动改每一个表头。上传 UTF-8 CSV/TSV 后，勾选 **Map my original table to the audit schema**；选择分隔符，点 **Read source headers**，在下拉列表中明确选择每个字段对应的真实列，或录入实际确认的常量。勾选映射确认框并点 **Apply confirmed mapping**，即可下载映射后的 CSV 与追溯清单。再单独确认独立实验单位、填写实验设计，最后点击 **Audit data**。原文件不变。首次试用可直接点击 **Try guided TSV mapping (synthetic)**，载入内置[合成 TSV](examples/plate-export.tsv)与[示例映射](examples/plate-mapping.json)，自己核对并确认；工具不会自动确认独立实验单位。也可使用[命令行映射工具](docs/map-table.md)。
 
 ## CLI / 智能助手
 

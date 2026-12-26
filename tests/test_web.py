@@ -96,4 +96,28 @@ class WebTests(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as ctx:
                 self.post("/headers",{"csv_b64":base64.b64encode(raw).decode(),"delimiter":"comma"},self.url)
             self.assertEqual(ctx.exception.code,400)
+    def test_guided_plate_example_end_to_end(self):
+        with urllib.request.urlopen(self.url) as r:
+            self.assertIn(b"Try guided TSV mapping (synthetic)",r.read())
+        with urllib.request.urlopen(self.url+"/plate-export.tsv") as r:
+            raw=r.read()
+            self.assertIn("text/tab-separated-values",r.headers["Content-Type"])
+            self.assertEqual(raw,(ROOT/"examples/plate-export.tsv").read_bytes())
+        with urllib.request.urlopen(self.url+"/plate-mapping.json") as r:
+            mapping=json.load(r)
+            self.assertEqual(mapping,self.plate()[1])
+        encoded=base64.b64encode(raw).decode()
+        headers=self.post("/headers",{"csv_b64":encoded,"delimiter":"tab"},self.url)
+        self.assertTrue(set(mapping["columns"].values())<=set(headers["headers"]))
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self.post("/map",{"csv_b64":encoded,"mapping":mapping,"mapping_confirmed":False},self.url)
+        self.assertEqual(ctx.exception.code,400)
+        data=self.post("/map",{"csv_b64":encoded,"mapping":mapping,"mapping_confirmed":True},self.url)
+        with self.request(base64.b64decode(data["mapped_b64"]),{},self.url) as r:
+            report=json.load(r)
+            self.assertEqual(report["measurement_rows_read"],4)
+            self.assertEqual(report["status"],"blocked")
+            self.assertTrue(report["counts_are_provisional"])
+            self.assertEqual([g["candidate_n"] for g in report["group_summary"]],[1,1])
+            self.assertIn("experimental_unit_unconfirmed",[f["code"] for f in report["findings"]])
 if __name__=="__main__": unittest.main()

@@ -40,8 +40,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.check_origin(): return self.json({"error":"Local access only"},403)
         path=urlsplit(self.path).path
         if path=="/": return self.send((ROOT/"web/index.html").read_bytes(),mime="text/html; charset=utf-8")
-        if path in {"/clean.csv","/problem.csv","/design.json"}:
-            filename=path[1:]; kind="application/json" if filename.endswith("json") else "text/csv; charset=utf-8"
+        if path in {"/clean.csv","/problem.csv","/design.json","/plate-export.tsv","/plate-mapping.json"}:
+            filename=path[1:]; kind=("application/json" if filename.endswith(".json") else "text/tab-separated-values; charset=utf-8" if filename.endswith(".tsv") else "text/csv; charset=utf-8")
             return self.send((ROOT/"examples"/filename).read_bytes(),mime=kind,download=filename)
         return self.json({"error":"Not found"},404)
     def do_POST(self):
