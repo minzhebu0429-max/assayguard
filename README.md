@@ -4,7 +4,7 @@
 
 **Catch experimental-data errors before they become misleading plots.** A free, MIT-licensed Agent Skill, local browser interface and zero-dependency Python auditor for quantitative assay data.
 
-**Problem:** Technical replicate rows or repeated instrument readings are easily mistaken for independent biological samples. Mixed units, duplicated wells, missing controls and incomplete matched sets also undermine analyses before any statistics are run.
+**Problem:** Mistaking technical replicate rows or repeated instrument readings for independent biological samples creates a risk of pseudoreplication in biostatistics. Mixed units, duplicated wells, missing controls and incomplete matched sets also undermine analyses before any statistics are run.
 
 AssayGuard asks for the actual experimental unit, then checks long-form CSVs deterministically and writes an evidence-oriented JSON report with source fingerprint, blockers, warnings and candidate sample counts. It never silently cleans or transforms values and it does not calculate p-values.
 
