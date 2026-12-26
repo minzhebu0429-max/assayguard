@@ -1,0 +1,13 @@
+experiment_id,sample_id,group,technical_rep,analyte,value,unit
+run1,control1,control,1,signal,1.11,AU
+run1,control1,control,2,signal,1.12,AU
+run1,control2,control,1,signal,1.21,AU
+run1,control2,control,2,signal,1.22,mAU
+run1,control3,control,1,signal,1.31,AU
+run1,control3,control,2,signal,1.32,AU
+run1,treated1,treated,1,signal,1.31,AU
+run1,treated2,treated,1,signal,NaN,AU
+run1,treated2,treated,2,signal,1.42,AU
+run1,treated3,treated,1,signal,1.51,AU
+run1,treated3,treated,2,signal,1.52,AU
+run1,control1,control,1,signal,1.11,AU

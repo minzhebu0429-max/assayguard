@@ -1,0 +1,4 @@
+interface:
+  display_name: "AssayGuard"
+  short_description: "Audit long-form assay CSVs before statistics"
+  default_prompt: "Use $assayguard to audit this long-form assay table and report blockers before calculating statistics."
