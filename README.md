@@ -46,7 +46,7 @@ python skills/assayguard/scripts/audit.py examples/problem.csv --spec examples/d
 python -m unittest discover -s tests -v
 ```
 
-Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 means invalid input/output. See [schema and limits](skills/assayguard/references/schema.md). All bundled CSV examples are synthetic; the real-data case study uses a separately obtained public teaching dataset. The default with no design file abstains from inference rather than presuming independence.
+Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 means invalid input/output. See [schema and limits](skills/assayguard/references/schema.md). All bundled CSV examples are synthetic; real-data case studies use separately obtained public datasets. The default with no design file abstains from inference rather than presuming independence.
 
 ## Use the Agent Skill
 
@@ -59,6 +59,10 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 ## Real-data case study: pharmacokinetics
 
 [Try the Indomethacin example](docs/indomethacin-case-study.md): 66 concentration records from six subjects at 11 time points, then an intentionally duplicated record. The original passes the structural audit; the duplicate is blocked without inflating the candidate subject count. No raw clinical records are hosted here.
+
+## Real-data case study: cell viability
+
+[Reproduce the published cell-viability example](docs/cell-viability-case-study.md): 31 measurements at 24 h from 16 candidate culture units, four per pH group. The optional two-repeats rule identifies one culture with only a single recorded measurement; a separately labelled injected duplicate is detected without increasing candidate n. Raw observations are downloaded from the CC0 source; no claims about scientific validity or missingness cause.
 
 ## Project status
 
