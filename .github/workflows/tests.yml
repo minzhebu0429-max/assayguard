@@ -23,3 +23,12 @@ jobs:
       - run: node tests/test_design_invalidation.js
       - run: node tests/test_bilingual_ui.js
       - run: node tests/test_plate96_ui.js
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tests/smoke_windows_launcher.py
