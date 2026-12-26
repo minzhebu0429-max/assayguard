@@ -1,0 +1,10 @@
+well,sample_id,group,technical_rep,exclude_reason
+A1,control-1,control,1,
+A2,control-1,control,2,
+A3,control-2,control,1,
+A4,control-2,control,2,
+B1,treated-1,treated,1,
+B2,treated-1,treated,2,
+B3,treated-2,treated,1,
+B4,treated-2,treated,2,
+A5,,,,synthetic instrument reference not part of this comparison
