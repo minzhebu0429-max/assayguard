@@ -13,7 +13,12 @@ MOD.loader.exec_module(core)
 MAPPER = importlib.util.spec_from_file_location("assayguard_mapping", ROOT/"skills/assayguard/scripts/map_table.py")
 mapper = importlib.util.module_from_spec(MAPPER)
 MAPPER.loader.exec_module(mapper)
+PLATE96 = importlib.util.spec_from_file_location("assayguard_plate96", ROOT/"skills/assayguard/scripts/map_plate96.py")
+plate96 = importlib.util.module_from_spec(PLATE96)
+PLATE96.loader.exec_module(plate96)
 MAX_BYTES = 8 * 1024 * 1024
+PLATE96_MAX_BYTES = 1024 * 1024
+PLATE96_MAX_REQUEST = 3 * 1024 * 1024
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args):  # no data / identifier logging
@@ -40,19 +45,26 @@ class Handler(BaseHTTPRequestHandler):
         if not self.check_origin(): return self.json({"error":"Local access only"},403)
         path=urlsplit(self.path).path
         if path=="/": return self.send((ROOT/"web/index.html").read_bytes(),mime="text/html; charset=utf-8")
-        if path in {"/clean.csv","/problem.csv","/design.json","/plate-export.tsv","/plate-mapping.json"}:
+        if path in {"/clean.csv","/problem.csv","/design.json","/plate-export.tsv","/plate-mapping.json","/plate96-matrix.csv","/plate96-map.csv"}:
             filename=path[1:]; kind=("application/json" if filename.endswith(".json") else "text/tab-separated-values; charset=utf-8" if filename.endswith(".tsv") else "text/csv; charset=utf-8")
             return self.send((ROOT/"examples"/filename).read_bytes(),mime=kind,download=filename)
         return self.json({"error":"Not found"},404)
     def do_POST(self):
         if not self.check_origin(): return self.json({"error":"Local access only"},403)
-        if self.path not in {"/audit", "/headers", "/map"}: return self.json({"error":"Not found"},404)
+        if self.path not in {"/audit", "/headers", "/map", "/plate96"}: return self.json({"error":"Not found"},404)
         try:
             n=int(self.headers.get("Content-Length","0"))
-            if not 0<n<=MAX_BYTES*2: raise ValueError("Input too large or empty")
+            limit=PLATE96_MAX_REQUEST if self.path=="/plate96" else MAX_BYTES*2
+            if not 0<n<=limit: raise ValueError("Input too large or empty")
             if self.headers.get("Content-Type","").split(";")[0]!="application/json":
                 raise ValueError("Expected JSON")
-            d=json.loads(self.rfile.read(n),object_pairs_hook=mapper.no_duplicate_keys)
+            try:
+                d=json.loads(self.rfile.read(n),object_pairs_hook=mapper.no_duplicate_keys)
+            except RecursionError:
+                if self.path!="/plate96": raise
+                raise ValueError("JSON nesting too deep") from None
+            if self.path=="/plate96":
+                return self.handle_plate96(d)
             expected = {"/audit":{"csv_b64","spec"}, "/headers":{"csv_b64","delimiter"}, "/map":{"csv_b64","mapping","mapping_confirmed"}}[self.path]
             if not isinstance(d,dict) or set(d)!=expected or not isinstance(d["csv_b64"],str):
                 raise ValueError("Unexpected request fields")
@@ -84,6 +96,26 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({"mapped_b64":base64.b64encode(mapped).decode("ascii"),"manifest":manifest})
         except (ValueError, UnicodeError, csv.Error, binascii.Error, KeyError, TypeError) as exc:
             self.json({"error":str(exc)},400)
+
+    def handle_plate96(self, d):
+        expected = {"matrix_b64", "map_b64", "experiment_id", "analyte", "unit",
+                    "delimiter", "mapping_confirmed"}
+        if not isinstance(d, dict) or set(d) != expected:
+            raise ValueError("Unexpected request fields")
+        if d["mapping_confirmed"] is not True:
+            raise ValueError("Explicitly confirm the well mapping and measurement identifiers")
+        if not all(isinstance(d[key], str) for key in expected - {"mapping_confirmed"}):
+            raise ValueError("Plate files, identifiers and delimiter must be strings")
+        if any(len(d[key])>1024 for key in ("experiment_id", "analyte", "unit")):
+            raise ValueError("Plate identifiers must be 1024 characters or shorter")
+        if d["delimiter"] not in ("comma", "tab"):
+            raise ValueError("Set delimiter explicitly: comma or tab")
+        raw, mapping = (base64.b64decode(d[key], validate=True) for key in ("matrix_b64", "map_b64"))
+        if len(raw) > PLATE96_MAX_BYTES or len(mapping) > PLATE96_MAX_BYTES:
+            raise ValueError("Each plate input must be 1 MiB or smaller")
+        mapped, manifest = plate96.convert(raw, mapping, d["experiment_id"], d["analyte"],
+                                          d["unit"], mapper.DELIMITERS[d["delimiter"]])
+        return self.json({"mapped_b64":base64.b64encode(mapped).decode("ascii"), "manifest":manifest})
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
