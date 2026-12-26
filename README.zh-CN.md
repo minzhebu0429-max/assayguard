@@ -20,11 +20,13 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 
 ## 1 分钟上手
 
-1. 下载仓库 ZIP 并解压，安装 Python 3.11 或更新版本（已有则不用重复安装）。
+1. [下载仓库 ZIP](https://github.com/minzhebu0429-max/assayguard/archive/refs/heads/main.zip) 并完整解压，安装 [Python 3.11 或更新版本](https://www.python.org/downloads/)（已有则不用重复安装；Windows 安装时请启用 Python 启动器或将 Python 加入 PATH）。
 2. Windows 双击 `start-windows.bat`；macOS/Linux 运行 `python3 web/serve.py`。
-3. 浏览器将打开本机界面。先点 **Load faulty sample** 体验带错误的合成实验数据；再点 **Audit data**。
+3. 终端会打印本机网址（通常为 http://127.0.0.1:8766）；若浏览器没有自动打开，请手动打开该网址。先点 **Load faulty sample** 体验带错误的合成实验数据；再点 **Audit data**。
 4. 用真实数据时，将工作表另存为 UTF-8 CSV 或 TSV，保留原始文件。表头不标准时，使用下方列映射功能；只有确认独立实验单位后才能勾选确认框。
 5. 检查报告，必要时下载 JSON 留存。工具不自动删数据、填补缺失值、换算单位、做显著性检验；即使报告通过也不能替代实验设计与统计审查。
+
+若提示 8766 端口被占用，请关闭先前的 AssayGuard 窗口；或在解压后的项目文件夹打开命令提示符（Windows），运行 `start-windows.bat --port 8767`；macOS/Linux 运行 `python3 web/serve.py --port 8767`。按终端打印的实际网址打开浏览器，使用期间保留终端窗口，结束后按 Ctrl-C 停止服务。
 
 数据仅发送给自己电脑上 127.0.0.1 的本地服务；无云上传、无需 API key。报告可能包含样本 ID，请按科研数据保护要求保存，不要公开未发表数据。本地审计界面默认英文，可在顶部 Interface language 中切换简体中文。切换无需重新导入或审计，原始数据、字段名称、报告 JSON 与技术错误详情保持原文。
 
