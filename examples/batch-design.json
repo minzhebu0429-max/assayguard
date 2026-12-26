@@ -1,8 +1,0 @@
-{
-  "experimental_unit_confirmed": true,
-  "expected_groups": ["control", "treated"],
-  "reference_group": "control",
-  "expected_technical_reps": 1,
-  "minimum_biological_n": 3,
-  "require_groups_per_experiment": true
-}

@@ -1,7 +1,0 @@
-experiment_id,sample_id,group,technical_rep,analyte,value,unit
-batch1,c1,control,1,signal,0.91,AU
-batch1,c2,control,1,signal,1.01,AU
-batch1,c3,control,1,signal,1.06,AU
-batch2,t1,treated,1,signal,0.61,AU
-batch2,t2,treated,1,signal,0.65,AU
-batch2,t3,treated,1,signal,0.67,AU
