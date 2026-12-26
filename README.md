@@ -8,6 +8,21 @@
 
 AssayGuard asks for the actual experimental unit, then checks long-form CSVs deterministically and writes an evidence-oriented JSON report with source fingerprint, blockers, warnings and candidate sample counts. It never silently cleans or transforms values and it does not calculate p-values.
 
+![Actual audit result: 66 records are not 66 independent subjects](docs/assayguard-proof.svg)
+
+## See it in 30 seconds
+
+- **Try without installing Python:** download the [interactive example HTML](docs/quick-demo.html) using GitHub's Download raw file button and open it in your browser. It replays verified audits of bundled synthetic tables (no upload, no tracking).
+- **Use in Codex:** install the complete skill folder:
+
+```sh
+npx skills add minzhebu0429-max/assayguard --skill assayguard
+```
+
+Then ask: **"$assayguard Check this Excel/CSV table before I make a plot or run ANOVA. Don't count technical repeats as independent biological samples. Flag duplicate wells, mixed units, missing controls and incomplete matched groups."** Review any column mapping and confirm the actual independent unit before inference. The agent exports an appropriate sheet to CSV; the deterministic auditor itself takes CSV, not native Excel workbooks.
+
+- **Use without an AI agent:** choose the local browser app below. Python 3.11+; no credentials or paid dependencies.
+
 ## Run locally — no coding required
 
 1. [Download the project ZIP](https://github.com/minzhebu0429-max/assayguard/archive/refs/heads/main.zip) and extract it. Python 3.11+ recommended; no additional packages, API key or external network required.

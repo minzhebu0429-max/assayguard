@@ -2,6 +2,20 @@
 
 **先查数据，再做统计。** 这是一个开源、离线、零第三方 Python 依赖的小工具。它检查长表 CSV 中的技术重复、样本独立性、重复测量、单位混用、缺失对照以及配对不完整等结构问题。
 
+![真实数据审计：66 条测量不等于 66 名独立受试者](docs/assayguard-proof.svg)
+
+## 30 秒体验：无需安装 Python
+
+打开[交互演示 HTML](docs/quick-demo.html)，在 GitHub 页面点击 Download raw file 下载后，用浏览器打开。演示使用实际程序运行生成的合成案例结果，不上传数据、不追踪用户。
+
+Codex 用户可以安装完整 Skill：
+
+```sh
+npx skills add minzhebu0429-max/assayguard --skill assayguard
+```
+
+示例指令：**“$assayguard 帮我检查 Excel/CSV 实验数据再做统计和绘图。区分生物学重复和技术重复，检查重复孔、单位、缺失对照和配对缺失。”** 先核对数据映射，确认独立实验单位。Skill 会整理到 CSV；审计程序本身不直接读取 Excel 工作簿。
+
 ## 1 分钟上手
 
 1. 下载仓库 ZIP 并解压，安装 Python 3.11 或更新版本（已有则不用重复安装）。

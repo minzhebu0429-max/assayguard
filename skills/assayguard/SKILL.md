@@ -2,7 +2,7 @@
 name: assayguard
 license: MIT
 compatibility: Requires Python 3.11+ for the offline audit script.
-description: Audit long-form quantitative research or laboratory assay CSVs before plotting, calculating group summaries, or applying statistics. Detect ambiguous experimental units, duplicated measurements, mixed units, unequal technical replication, missing controls and incomplete paired designs. Use for reproducibility and evidence-ledger checks on numeric data, not diagnosis or protocol design.
+description: 'Check experimental and quantitative research tables before making a bar chart, t-test, ANOVA, or other statistical analysis. Use for Excel-to-CSV or long-form assay CSV preflight: biological vs technical replicates, duplicate wells or measurements, unit mismatch, missing controls, unequal repeats and incomplete matched designs. 科研数据、技术重复、生物学重复、统计前检查。 Not a statistical model, diagnostic tool, or protocol designer.'
 ---
 
 # AssayGuard

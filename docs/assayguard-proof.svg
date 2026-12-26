@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">AssayGuard real-data demonstration: 66 records, six subjects</title>
+<desc id="desc">In the public Indomethacin pharmacokinetics dataset, 66 observations from six subjects over 11 time points do not represent 66 independent subjects. The unaltered mapped dataset passes with zero blockers. Adding one duplicate record triggers one blocker, and the subject count per time remains six.</desc>
+<rect width="1000" height="430" rx="25" fill="#101e33"/>
+<text x="50" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2.5" fill="#8dddc8">ASSAYGUARD / REAL DATA, REPRODUCIBLE AUDIT</text>
+<text x="50" y="106" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#f7fafc">66 measurements ≠ 66 independent subjects.</text>
+<text x="50" y="138" font-family="Arial,sans-serif" font-size="17" fill="#bbcadb">Indomethacin teaching dataset · Six subjects × 11 time points</text>
+<rect x="50" y="169" width="431" height="204" rx="16" fill="#1c3045" stroke="#345571"/>
+<rect x="519" y="169" width="431" height="204" rx="16" fill="#1c3045" stroke="#345571"/>
+<text x="76" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#8dddc8">ORIGINAL MAPPED DATA</text>
+<text x="545" y="207" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#ffb0a4">AFTER ADDING ONE DUPLICATE</text>
+<text x="76" y="264" font-family="Arial,sans-serif" font-weight="700" font-size="43" fill="#ffffff">66 rows</text>
+<text x="545" y="264" font-family="Arial,sans-serif" font-weight="700" font-size="43" fill="#ffffff">67 rows</text>
+<rect x="76" y="284" width="175" height="37" rx="18" fill="#103e3b"/>
+<rect x="545" y="284" width="186" height="37" rx="18" fill="#512e35"/>
+<text x="94" y="308" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#a1f0d1">PASS · 0 blockers</text>
+<text x="562" y="308" font-family="Arial,sans-serif" font-weight="700" font-size="16" fill="#ffb0a4">BLOCK · 1 blocker</text>
+<text x="76" y="349" font-family="Arial,sans-serif" font-size="16" fill="#dbe6f2">6 candidate subjects / time point</text>
+<text x="545" y="349" font-family="Arial,sans-serif" font-size="16" fill="#dbe6f2">Still 6 candidate subjects / time point</text>
+<text x="50" y="406" font-family="Arial,sans-serif" font-size="13.5" fill="#bacbda">Actual structural audit · Not statistical validation or evidence of efficacy · Reproduction: docs/indomethacin-case-study.md</text>
+</svg>
