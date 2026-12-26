@@ -26,7 +26,7 @@ python skills/assayguard/scripts/audit.py examples/problem.csv --spec examples/d
 python -m unittest discover -s tests -v
 ```
 
-Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 means invalid input/output. See [schema and limits](skills/assayguard/references/schema.md). All example data is synthetic. The default with no design file abstains from inference rather than presuming independence.
+Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 means invalid input/output. See [schema and limits](skills/assayguard/references/schema.md). All bundled CSV examples are synthetic; the real-data case study uses a separately obtained public teaching dataset. The default with no design file abstains from inference rather than presuming independence.
 
 ## Use the Agent Skill
 
@@ -35,6 +35,10 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 ## Worked example: why pooled groups can hide a batch problem
 
 [Read the synthetic batch-confounding example](docs/batch-confounding.md) and [actual audit report](docs/batch-audit.json). When the planned design requires both groups in every batch, explicitly opt into `require_groups_per_experiment` to identify missing within-batch controls; it does not assume every study uses that design.
+
+## Real-data case study: pharmacokinetics
+
+[Try the Indomethacin example](docs/indomethacin-case-study.md): 66 concentration records from six subjects at 11 time points, then an intentionally duplicated record. The original passes the structural audit; the duplicate is blocked without inflating the candidate subject count. No raw clinical records are hosted here.
 
 ## Project status
 
