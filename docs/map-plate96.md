@@ -58,6 +58,8 @@ single-endpoint mapping is not automatically excluded from any other analysis.
 
 ## 3. Run and inspect
 
+**Local browser (no command line conversion needed):** Start AssayGuard's existing `web/serve.py` (Windows users can use `start-windows.bat`). Open the optional 96-well converter panel. Download or prepare a matrix and the separate explicit well map. Select both files (maximum 1 MiB each), choose the matrix delimiter, enter the confirmed experiment ID, analyte and unit, check the well-map confirmation, and convert. Review all counts and download the complete manifest and long CSV. Manually select the converted CSV in the main audit panel; the converter does not alter a previous audit or confirm independence. Files are processed on the same computer.
+
 Try the complete [synthetic matrix](../examples/plate96-matrix.csv) and [explicit well map](../examples/plate96-map.csv) first. This example contains eight retained readings, one deliberately designated instrument reference, and 87 unplanned blank wells. It represents two candidate experimental units per group, not eight independent samples; independence remains unconfirmed until separately checked.
 
 Provide the real experiment ID, analyte name and original measurement unit.
