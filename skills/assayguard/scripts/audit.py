@@ -13,7 +13,8 @@ from pathlib import Path
 
 REQUIRED = ("experiment_id", "sample_id", "group", "technical_rep", "analyte", "value", "unit")
 ALLOWED = {"experimental_unit_confirmed", "expected_groups", "reference_group",
-           "expected_technical_reps", "minimum_biological_n", "paired_groups"}
+           "expected_technical_reps", "minimum_biological_n", "paired_groups",
+           "require_groups_per_experiment"}
 
 
 def validate_spec(spec):
@@ -30,6 +31,10 @@ def validate_spec(spec):
         raise ValueError("paired_groups must contain two or more groups")
     if "experimental_unit_confirmed" in spec and type(spec["experimental_unit_confirmed"]) is not bool:
         raise ValueError("experimental_unit_confirmed must be boolean")
+    if "require_groups_per_experiment" in spec and type(spec["require_groups_per_experiment"]) is not bool:
+        raise ValueError("require_groups_per_experiment must be boolean")
+    if spec.get("require_groups_per_experiment") and not (spec.get("expected_groups") or spec.get("reference_group")):
+        raise ValueError("require_groups_per_experiment needs expected_groups or reference_group")
     for key in ("expected_technical_reps", "minimum_biological_n"):
         if key in spec and (type(spec[key]) is not int or spec[key] < 1):
             raise ValueError(f"{key} must be a positive integer")
@@ -68,6 +73,7 @@ def audit(raw, spec=None):
     sample_groups = defaultdict(set)
     units = defaultdict(set)
     observed = defaultdict(set)
+    experiment_groups = defaultdict(set)
     group_rows = defaultdict(int)
     values_seen = defaultdict(list)
     pairs = defaultdict(lambda: defaultdict(set))
@@ -101,6 +107,7 @@ def audit(raw, spec=None):
         samples[(exp, sid, group, analyte)].append((rep, line))
         units[analyte].add(unit)
         observed[(analyte, group)].add(sample)
+        experiment_groups[(exp, analyte)].add(group)
         group_rows[(analyte, group)] += 1
         accepted += 1
         if group in spec.get("paired_groups", []):
@@ -149,6 +156,13 @@ def audit(raw, spec=None):
                 issue("unexpected_groups", analyte=analyte, groups=sorted(actual - expected))
         if spec.get("reference_group") and spec["reference_group"] not in actual:
             issue("missing_reference", analyte=analyte, group=spec["reference_group"])
+    if spec.get("require_groups_per_experiment"):
+        for (exp, analyte), actual in sorted(experiment_groups.items()):
+            expected = set(spec.get("expected_groups", []))
+            if expected - actual:
+                issue("missing_groups_in_experiment", experiment=exp, analyte=analyte, groups=sorted(expected - actual))
+            if spec.get("reference_group") and spec["reference_group"] not in actual:
+                issue("missing_reference_in_experiment", experiment=exp, analyte=analyte, group=spec["reference_group"])
     for key, pids in sorted(sample_pairs.items()):
         if len(pids) != 1:
             issue("sample_multiple_pairs", key=list(key), pair_ids=sorted(pids))

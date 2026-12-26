@@ -39,6 +39,20 @@ class AuditTests(unittest.TestCase):
             self.assertIn("invalid_numeric_value",codes(audit(raw(f"e,s,c,1,x,{value},AU,p1"),self.confirm)))
     def test_missing_control(self):
         self.assertIn("missing_reference",codes(audit(raw(self.rows[2]),dict(self.confirm,reference_group="c"))))
+    def test_pooled_groups_hide_batch_confound(self):
+        data=raw("batch1,s1,c,1,x,1,AU,p1","batch2,s2,t,1,x,2,AU,p2")
+        design=dict(self.confirm,expected_groups=["c","t"],reference_group="c")
+        self.assertEqual(audit(data,design)["status"],"pass")
+        r=audit(data,dict(design,require_groups_per_experiment=True))
+        self.assertEqual(r["status"],"blocked")
+        self.assertIn("missing_groups_in_experiment",codes(r))
+        self.assertIn("missing_reference_in_experiment",codes(r))
+    def test_balanced_batches(self):
+        d=raw("e1,s1,c,1,x,1,AU,p1","e1,s2,t,1,x,2,AU,p1","e2,s1,c,1,x,3,AU,p2","e2,s2,t,1,x,4,AU,p2")
+        result=audit(d,dict(self.confirm,expected_groups=["c","t"],reference_group="c",require_groups_per_experiment=True))
+        self.assertEqual(result["status"],"pass")
+        for bad in ({"require_groups_per_experiment":"true"},{"require_groups_per_experiment":True}):
+            with self.assertRaises(ValueError): audit(d,bad)
     def test_missing_group(self):
         self.assertIn("missing_groups",codes(audit(raw(self.rows[2]),dict(self.confirm,expected_groups=["c","t"]))))
     def test_conflicting_treatment(self):

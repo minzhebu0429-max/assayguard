@@ -18,4 +18,6 @@
 - `python -m unittest discover -s tests -v`
 - Codex Agent Skill 在 `skills/assayguard`。
 
+如实际设计要求每一批实验同时有各组或对照，可勾选按实验批次核对组别；参见[合成案例](docs/batch-confounding.md)。未确认这样的设计不要勾选。
+
 项目是初期原型，欢迎提交脱敏或合成的失败用例、复现步骤和改进建议；不要公开真实患者、实验室或未发表科研数据。
