@@ -38,7 +38,7 @@ Use [the explicit column-mapping helper](docs/map-table.md) to map your existing
 
 ## Standard 96-well matrix export
 
-[Convert an 8 × 12 plate-reader matrix](docs/map-plate96.md) with a separate confirmed well-to-sample map. Raw values, mapped missing readings, exclusions and all 96 source coordinates remain traceable; nonempty wells must be mapped or explicitly excluded. The separate CLI never assumes every well is an independent sample. Try the included synthetic example; direct GUI import of plate matrices is not yet supported.
+[Convert an 8 × 12 plate-reader matrix](docs/map-plate96.md) with a separate confirmed well-to-sample map. Raw values, mapped missing readings, exclusions and all 96 source coordinates remain traceable; nonempty wells must be mapped or explicitly excluded. The separate CLI never assumes every well is an independent sample. Try the included synthetic example in the local browser's **Convert a 96-well plate (optional)** panel. Select the two CSV/TSV files, confirm the real identifiers and well map, convert, inspect the manifest, then manually load the downloaded long CSV into the separate audit. No automatic sample-independence confirmation; the converter is also available via CLI.
 
 ## Command-line usage
 
@@ -70,4 +70,4 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 
 ## Project status
 
-Early-stage prototype; 49 Python tests (including eight 96-well conversion tests) and 26 JavaScript UI regression assertions cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
+Early-stage prototype; 55 Python tests (including 96-well conversion and local HTTP interface checks) and 41 JavaScript UI regression assertions cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
