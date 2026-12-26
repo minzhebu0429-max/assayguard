@@ -1,4 +1,4 @@
-import base64, importlib.util, json, threading, unittest, urllib.request, urllib.error
+import base64, hashlib, csv, io, importlib.util, json, threading, unittest, urllib.request, urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("assayguard_web",ROOT/"web/serve.py")
@@ -43,4 +43,57 @@ class WebTests(unittest.TestCase):
     def test_access_example(self):
         with urllib.request.urlopen(self.url+"/clean.csv") as r:
             self.assertEqual(r.read(),(ROOT/"examples/clean.csv").read_bytes())
+    def post(self,path,payload,origin=None):
+        headers={"Content-Type":"application/json"}
+        if origin: headers["Origin"]=origin
+        with urllib.request.urlopen(urllib.request.Request(self.url+path,data=json.dumps(payload).encode(),headers=headers)) as r:
+            self.assertEqual(r.headers.get("Cache-Control"),"no-store")
+            return json.load(r)
+    def plate(self):
+        raw=(ROOT/"examples/plate-export.tsv").read_bytes()
+        mapping=json.loads((ROOT/"examples/plate-mapping.json").read_text())
+        return raw,mapping
+    def test_headers_mapping_and_audit_end_to_end(self):
+        raw,mapping=self.plate()
+        encoded=base64.b64encode(raw).decode()
+        result=self.post("/headers",{"csv_b64":encoded,"delimiter":"tab"},self.url)
+        self.assertEqual(result["headers"],["Batch","Biological sample","Condition","Repeat","Absorbance"])
+        output=self.post("/map",{"csv_b64":encoded,"mapping":mapping,"mapping_confirmed":True},self.url)
+        mapped=base64.b64decode(output["mapped_b64"])
+        expected,manifest=web.mapper.map_table(raw,json.dumps(mapping,ensure_ascii=False,allow_nan=False,sort_keys=True).encode())
+        self.assertEqual(mapped,expected)
+        self.assertEqual(output["manifest"],manifest)
+        self.assertEqual(manifest["mapped_sha256"],hashlib.sha256(mapped).hexdigest())
+        self.assertEqual([r["sample_id"] for r in csv.DictReader(io.StringIO(mapped.decode()))],["001","001","002","002"])
+        with self.request(mapped,{},self.url) as response:
+            report=json.load(response)
+            self.assertEqual(report,web.core.audit(mapped,{}))
+            self.assertEqual(report["status"],"blocked")
+            self.assertTrue(report["counts_are_provisional"])
+    def test_mapping_confirmation_required(self):
+        raw,mapping=self.plate()
+        for value in (False,1,"true"):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                self.post("/map",{"csv_b64":base64.b64encode(raw).decode(),"mapping":mapping,"mapping_confirmed":value},self.url)
+            self.assertEqual(ctx.exception.code,400)
+    def test_unsafe_mapping_and_ragged_rows_rejected(self):
+        raw,mapping=self.plate()
+        mapping["columns"].pop("sample_id")
+        mapping["constants"]["sample_id"]="invented"
+        for source,m in ((raw,mapping),(raw.replace(b"0.12",b"0.12\textra"),self.plate()[1])):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                self.post("/map",{"csv_b64":base64.b64encode(source).decode(),"mapping":m,"mapping_confirmed":True},self.url)
+            self.assertEqual(ctx.exception.code,400)
+    def test_mapping_endpoints_reject_cross_origin(self):
+        raw,mapping=self.plate()
+        encoded=base64.b64encode(raw).decode()
+        for path,payload in (("/headers",{"csv_b64":encoded,"delimiter":"tab"}),("/map",{"csv_b64":encoded,"mapping":mapping,"mapping_confirmed":True})):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                self.post(path,payload,"https://example.org")
+            self.assertEqual(ctx.exception.code,403)
+    def test_header_strictness(self):
+        for raw in (b"x,x\n1,2",b" x,y\n1,2"):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                self.post("/headers",{"csv_b64":base64.b64encode(raw).decode(),"delimiter":"comma"},self.url)
+            self.assertEqual(ctx.exception.code,400)
 if __name__=="__main__": unittest.main()

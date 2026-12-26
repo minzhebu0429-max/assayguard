@@ -21,14 +21,14 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 1. 下载仓库 ZIP 并解压，安装 Python 3.11 或更新版本（已有则不用重复安装）。
 2. Windows 双击 `start-windows.bat`；macOS/Linux 运行 `python3 web/serve.py`。
 3. 浏览器将打开本机界面。先点 **Load faulty sample** 体验带错误的合成实验数据；再点 **Audit data**。
-4. 用真实数据时，将需要分析的表格另存为 UTF-8 格式的 CSV，保留原始文件，依据[数据规范](skills/assayguard/references/schema.md)明确实验设计。示例 CSV 可作为模板；只有确认独立实验单位后才能勾选确认框。
+4. 用真实数据时，将工作表另存为 UTF-8 CSV 或 TSV，保留原始文件。表头不标准时，使用下方列映射功能；只有确认独立实验单位后才能勾选确认框。
 5. 检查报告，必要时下载 JSON 留存。工具不自动删数据、填补缺失值、换算单位、做显著性检验；即使报告通过也不能替代实验设计与统计审查。
 
 数据仅发送给自己电脑上 127.0.0.1 的本地服务；无云上传、无需 API key。报告可能包含样本 ID，请按科研数据保护要求保存，不要公开未发表数据。界面目前为英文，中文说明见本文。
 
 ## 使用已有 Excel 导出的表格
 
-无需手动改每一个表头。先把相关工作表另存为 UTF-8 CSV/TSV，再用[显式列映射工具](docs/map-table.md)选择对应的批次、样本、实验组、重复次数及测量值列。保留原始数据、原始导出记录号与 SHA-256 追溯信息，不自动猜测独立实验单位。
+无需手动改每一个表头。上传 UTF-8 CSV/TSV 后，勾选 **Map my original table to the audit schema**；选择分隔符，点 **Read source headers**，在下拉列表中明确选择每个字段对应的真实列，或录入实际确认的常量。勾选映射确认框并点 **Apply confirmed mapping**，即可下载映射后的 CSV 与追溯清单。再单独确认独立实验单位、填写实验设计，最后点击 **Audit data**。原文件不变。可先下载[合成 TSV](examples/plate-export.tsv)并参考[示例映射](examples/plate-mapping.json)。也可使用[命令行映射工具](docs/map-table.md)。
 
 ## CLI / 智能助手
 
@@ -42,4 +42,4 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 
 [吲哚美辛药动学示例](docs/indomethacin-case-study.md)：6 名受试者、11 个采样时间点、66 条测量记录，并不是 66 个独立样本。实际运行显示原始映射表通过结构检查，而人为追加一条重复记录后被拦截，候选样本数仍为每时间点 6。代码及出处公开，原始数据需自行获取，不再分发。
 
-项目是初期原型，欢迎提交脱敏或合成的失败用例、复现步骤和改进建议；不要公开真实患者、实验室或未发表科研数据。
+项目是初期原型，欢迎通过[双语反馈表单](https://github.com/minzhebu0429-max/assayguard/issues/new/choose)提交合成失败用例、复现步骤和改进建议；不要公开真实患者、实验室或未发表科研数据。

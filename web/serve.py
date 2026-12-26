@@ -2,7 +2,7 @@
 """Local AssayGuard browser UI. No network service, storage, or API keys required."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import argparse, base64, binascii, csv, importlib.util, json, os
+import argparse, base64, binascii, csv, importlib.util, io, json, os
 from urllib.parse import urlsplit
 import webbrowser
 
@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MOD = importlib.util.spec_from_file_location("assayguard_audit", ROOT/"skills/assayguard/scripts/audit.py")
 core = importlib.util.module_from_spec(MOD)
 MOD.loader.exec_module(core)
+MAPPER = importlib.util.spec_from_file_location("assayguard_mapping", ROOT/"skills/assayguard/scripts/map_table.py")
+mapper = importlib.util.module_from_spec(MAPPER)
+MAPPER.loader.exec_module(mapper)
 MAX_BYTES = 8 * 1024 * 1024
 
 class Handler(BaseHTTPRequestHandler):
@@ -43,18 +46,42 @@ class Handler(BaseHTTPRequestHandler):
         return self.json({"error":"Not found"},404)
     def do_POST(self):
         if not self.check_origin(): return self.json({"error":"Local access only"},403)
-        if self.path!="/audit": return self.json({"error":"Not found"},404)
+        if self.path not in {"/audit", "/headers", "/map"}: return self.json({"error":"Not found"},404)
         try:
             n=int(self.headers.get("Content-Length","0"))
             if not 0<n<=MAX_BYTES*2: raise ValueError("Input too large or empty")
             if self.headers.get("Content-Type","").split(";")[0]!="application/json":
                 raise ValueError("Expected JSON")
-            d=json.loads(self.rfile.read(n))
-            if not isinstance(d,dict) or set(d)!={"csv_b64","spec"} or not isinstance(d["csv_b64"],str):
-                raise ValueError("Expected CSV bytes and design object")
+            d=json.loads(self.rfile.read(n),object_pairs_hook=mapper.no_duplicate_keys)
+            expected = {"/audit":{"csv_b64","spec"}, "/headers":{"csv_b64","delimiter"}, "/map":{"csv_b64","mapping","mapping_confirmed"}}[self.path]
+            if not isinstance(d,dict) or set(d)!=expected or not isinstance(d["csv_b64"],str):
+                raise ValueError("Unexpected request fields")
             raw=base64.b64decode(d["csv_b64"],validate=True)
             if len(raw)>MAX_BYTES: raise ValueError("CSV must be 8 MB or smaller")
-            self.json(core.audit(raw,d["spec"]))
+            if self.path=="/audit":
+                return self.json(core.audit(raw,d["spec"]))
+            if self.path=="/headers":
+                delimiter=d["delimiter"]
+                if not isinstance(delimiter,str) or delimiter not in mapper.DELIMITERS:
+                    raise ValueError("Set delimiter explicitly: comma, tab, or semicolon")
+                try:
+                    headers=next(csv.reader(io.StringIO(raw.decode("utf-8-sig"),newline=""),
+                                            delimiter=mapper.DELIMITERS[delimiter],strict=True))
+                except StopIteration:
+                    raise ValueError("Input table is empty") from None
+                if (not headers or any(not h or h!=h.strip() for h in headers)
+                        or len(set(headers))!=len(headers)):
+                    raise ValueError("Source header contains blank, padded or duplicate labels")
+                if len(headers)>256 or any(len(h)>1024 for h in headers):
+                    raise ValueError("Too many or too-long source headers for the GUI; use the CLI")
+                return self.json({"headers":headers})
+            if d["mapping_confirmed"] is not True:
+                raise ValueError("Explicitly confirm all mapped columns and constants")
+            mapping_raw=json.dumps(d["mapping"], ensure_ascii=False, allow_nan=False, sort_keys=True).encode("utf-8")
+            mapped, manifest=mapper.map_table(raw,mapping_raw)
+            if len(mapped)>MAX_BYTES:
+                raise ValueError("Mapped CSV exceeds 8 MB; use the CLI with local files")
+            return self.json({"mapped_b64":base64.b64encode(mapped).decode("ascii"),"manifest":manifest})
         except (ValueError, UnicodeError, csv.Error, binascii.Error, KeyError, TypeError) as exc:
             self.json({"error":str(exc)},400)
 

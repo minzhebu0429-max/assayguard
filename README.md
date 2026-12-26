@@ -29,7 +29,7 @@ Then ask: **"$assayguard Check this Excel/CSV table before I make a plot or run 
 2. Windows: double-click `start-windows.bat`. macOS/Linux: run `python3 web/serve.py` from the project directory.
 3. Open http://127.0.0.1:8766. Load the faulty synthetic example, then click **Audit data**. For your own research, use the provided [CSV schema](skills/assayguard/references/schema.md), confirm the experimental unit separately, review findings, then download the JSON report.
 
-The data stays with the local loopback server; no cloud upload, tracking or automatic repair. Reports may contain identifiers, so keep them private. Stop the server with Ctrl-C. The interface accepts UTF-8 CSV up to 8 MB. If you prefer a terminal, use the original CLI.
+The data stays with the local loopback server; no cloud upload, tracking or automatic repair. Reports may contain identifiers, so keep them private. Stop the server with Ctrl-C. The interface accepts UTF-8 CSV/TSV exports up to 8 MB. For nonstandard headers, enable **Map my original table to the audit schema**, choose the delimiter, read the source headers, and explicitly select a source column or confirmed constant for each field. Confirm and apply the mapping; download the mapped CSV and provenance manifest if needed, then separately confirm the actual experimental unit and audit the mapped bytes. The source file remains unchanged. Try the [synthetic TSV](examples/plate-export.tsv) using the [example mapping](examples/plate-mapping.json). If you prefer a terminal, use the original CLI.
 
 ## Bring your own Excel-exported CSV or TSV
 
@@ -61,4 +61,4 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 
 ## Project status
 
-Early-stage prototype; 35 local tests (22 core audit, seven table mapping and six local HTTP interface checks) cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
+Early-stage prototype; 40 local tests (22 core audit, seven table mapping and 11 local HTTP interface checks) cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
