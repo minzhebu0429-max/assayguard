@@ -36,6 +36,10 @@ The data stays with the local loopback server; no cloud upload, tracking or auto
 
 Use [the explicit column-mapping helper](docs/map-table.md) to map your existing Batch/Sample/Condition/Repeat columns to the audit schema. It preserves cell strings, source record numbers and a local SHA-256 manifest, refuses ambiguous mappings and creates a separate output. No native workbook reader, silent imputation, or guessed sample independence.
 
+## Standard 96-well matrix export
+
+[Convert an 8 × 12 plate-reader matrix](docs/map-plate96.md) with a separate confirmed well-to-sample map. Raw values, mapped missing readings, exclusions and all 96 source coordinates remain traceable; nonempty wells must be mapped or explicitly excluded. The separate CLI never assumes every well is an independent sample. Try the included synthetic example; direct GUI import of plate matrices is not yet supported.
+
 ## Command-line usage
 
 CI targets Python 3.11–3.13.
@@ -66,4 +70,4 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 
 ## Project status
 
-Early-stage prototype; 41 local tests (22 core audit, seven table mapping and 12 local HTTP interface checks) cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
+Early-stage prototype; 49 Python tests (including eight 96-well conversion tests) and 26 JavaScript UI regression assertions cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
