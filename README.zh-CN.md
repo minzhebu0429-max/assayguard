@@ -8,6 +8,8 @@
 
 打开[交互演示 HTML](docs/quick-demo.html)，在 GitHub 页面点击 Download raw file 下载后，用浏览器打开。演示使用实际程序运行生成的合成案例结果，不上传数据、不追踪用户。
 
+也可直接[打开中文版在线演示](https://minzhebu0429-max.github.io/assayguard/quick-demo.zh-CN.html)（桌面浏览器已实测；无需下载、注册或上传；手机尚未实测）。如无法联网，可下载[中文版 HTML](docs/quick-demo.zh-CN.html)离线体验。
+
 Codex 用户可以安装完整 Skill：
 
 ```sh
