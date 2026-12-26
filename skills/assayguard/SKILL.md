@@ -1,5 +1,7 @@
 ---
 name: assayguard
+license: MIT
+compatibility: Requires Python 3.11+ for the offline audit script.
 description: Audit long-form quantitative research or laboratory assay CSVs before plotting, calculating group summaries, or applying statistics. Detect ambiguous experimental units, duplicated measurements, mixed units, unequal technical replication, missing controls and incomplete paired designs. Use for reproducibility and evidence-ledger checks on numeric data, not diagnosis or protocol design.
 ---
 

@@ -1,0 +1,21 @@
+# AssayGuard 科研数据体检
+
+**先查数据，再做统计。** 这是一个开源、离线、零第三方 Python 依赖的小工具。它检查长表 CSV 中的技术重复、样本独立性、重复测量、单位混用、缺失对照以及配对不完整等结构问题。
+
+## 1 分钟上手
+
+1. 下载仓库 ZIP 并解压，安装 Python 3.11 或更新版本（已有则不用重复安装）。
+2. Windows 双击 `start-windows.bat`；macOS/Linux 运行 `python3 web/serve.py`。
+3. 浏览器将打开本机界面。先点 **Load faulty sample** 体验带错误的合成实验数据；再点 **Audit data**。
+4. 用真实数据时，将需要分析的表格另存为 UTF-8 格式的 CSV，保留原始文件，依据[数据规范](skills/assayguard/references/schema.md)明确实验设计。示例 CSV 可作为模板；只有确认独立实验单位后才能勾选确认框。
+5. 检查报告，必要时下载 JSON 留存。工具不自动删数据、填补缺失值、换算单位、做显著性检验；即使报告通过也不能替代实验设计与统计审查。
+
+数据仅发送给自己电脑上 127.0.0.1 的本地服务；无云上传、无需 API key。报告可能包含样本 ID，请按科研数据保护要求保存，不要公开未发表数据。界面目前为英文，中文说明见本文。
+
+## CLI / 智能助手
+
+- `python skills/assayguard/scripts/audit.py examples/problem.csv --spec examples/design.json`
+- `python -m unittest discover -s tests -v`
+- Codex Agent Skill 在 `skills/assayguard`。
+
+项目是初期原型，欢迎提交脱敏或合成的失败用例、复现步骤和改进建议；不要公开真实患者、实验室或未发表科研数据。

@@ -1,14 +1,24 @@
 # AssayGuard
 
-A small open-source Agent Skill and zero-dependency Python command-line auditor for quantitative assay data.
+[![Tests](https://github.com/minzhebu0429-max/assayguard/actions/workflows/tests.yml/badge.svg)](https://github.com/minzhebu0429-max/assayguard/actions/workflows/tests.yml) · [中文说明](README.zh-CN.md) · [Example data](examples/clean.csv)
+
+**Catch experimental-data errors before they become misleading plots.** A free, MIT-licensed Agent Skill, local browser interface and zero-dependency Python auditor for quantitative assay data.
 
 **Problem:** Technical replicate rows or repeated instrument readings are easily mistaken for independent biological samples. Mixed units, duplicated wells, missing controls and incomplete matched sets also undermine analyses before any statistics are run.
 
 AssayGuard asks for the actual experimental unit, then checks long-form CSVs deterministically and writes an evidence-oriented JSON report with source fingerprint, blockers, warnings and candidate sample counts. It never silently cleans or transforms values and it does not calculate p-values.
 
-## Run locally
+## Run locally — no coding required
 
-Python 3.11+ recommended; CI targets Python 3.11–3.13. No package installation, API key or network required.
+1. [Download the project ZIP](https://github.com/minzhebu0429-max/assayguard/archive/refs/heads/main.zip) and extract it. Python 3.11+ recommended; no additional packages, API key or external network required.
+2. Windows: double-click `start-windows.bat`. macOS/Linux: run `python3 web/serve.py` from the project directory.
+3. Open http://127.0.0.1:8766. Load the faulty synthetic example, then click **Audit data**. For your own research, use the provided [CSV schema](skills/assayguard/references/schema.md), confirm the experimental unit separately, review findings, then download the JSON report.
+
+The data stays with the local loopback server; no cloud upload, tracking or automatic repair. Reports may contain identifiers, so keep them private. Stop the server with Ctrl-C. The interface accepts UTF-8 CSV up to 8 MB. If you prefer a terminal, use the original CLI.
+
+## Command-line usage
+
+CI targets Python 3.11–3.13.
 
 ```bash
 python skills/assayguard/scripts/audit.py examples/clean.csv --spec examples/design.json
@@ -20,8 +30,8 @@ Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 mean
 
 ## Use the Agent Skill
 
-Copy `skills/assayguard` to your Codex skills directory or use your agent's supported Agent Skills installation workflow. Invoke `$assayguard` with a long-format assay table, explicitly state the independent experimental unit and planned conditions. The skill uses the bundled script before plotting and statistics.
+Copy `skills/assayguard` to your Codex skills directory or use a supported [Agent Skills](https://agentskills.io/) installation workflow. For the open `skills` CLI (Node.js 22.20+), run `npx skills add minzhebu0429-max/assayguard --skill assayguard` in your project after reviewing source. Invoke `$assayguard` with a long-format assay table, explicitly state the independent experimental unit and planned conditions. The skill uses the bundled script before plotting and statistics.
 
 ## Project status
 
-Initial prototype; tests cover structured data integrity rather than clinical or biological validity. Contributions with small synthetic failing CSVs and reproducible bug reports are welcome. The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
+Early-stage prototype; 20 core unit checks and six local HTTP interface tests cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
