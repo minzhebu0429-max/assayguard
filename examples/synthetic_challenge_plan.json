@@ -1,0 +1,892 @@
+{
+  "schema_version": 1,
+  "source_commit": "d24d065053e26f2f5cc578363af8fc799845cce6",
+  "audit_git_blob_sha1": "b5ee1043179c4b706a3ab06dff32713598013d7f",
+  "scope": "Fictional, deliberately constructed cases; expectations declared before executing the runner. No independent or held-out benchmark claim.",
+  "header": [
+    "experiment_id",
+    "sample_id",
+    "group",
+    "technical_rep",
+    "analyte",
+    "value",
+    "unit",
+    "pair_id"
+  ],
+  "datasets": {
+    "balanced": [
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "3",
+        "viability",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "3",
+        "viability",
+        "14",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "3",
+        "viability",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "3",
+        "viability",
+        "14",
+        "AU",
+        ""
+      ]
+    ],
+    "unequal": [
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "3",
+        "viability",
+        "14",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        ""
+      ]
+    ],
+    "repeated_endpoints": [
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "1",
+        "t24",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "2",
+        "t24",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "1",
+        "t24",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "2",
+        "t24",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "1",
+        "t24",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "2",
+        "t24",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "1",
+        "t24",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "2",
+        "t24",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "1",
+        "t48",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "2",
+        "t48",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "1",
+        "t48",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "2",
+        "t48",
+        "13",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "1",
+        "t48",
+        "11",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "2",
+        "t48",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "1",
+        "t48",
+        "12",
+        "AU",
+        ""
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "2",
+        "t48",
+        "13",
+        "AU",
+        ""
+      ]
+    ],
+    "paired": [
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        "donor-2"
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        "donor-2"
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        "donor-2"
+      ],
+      [
+        "batch-1",
+        "treated-2",
+        "treated",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        "donor-2"
+      ]
+    ],
+    "missing_partner": [
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "control-1",
+        "control",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "1",
+        "viability",
+        "12",
+        "AU",
+        "donor-2"
+      ],
+      [
+        "batch-1",
+        "control-2",
+        "control",
+        "2",
+        "viability",
+        "13",
+        "AU",
+        "donor-2"
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "1",
+        "viability",
+        "11",
+        "AU",
+        "donor-1"
+      ],
+      [
+        "batch-1",
+        "treated-1",
+        "treated",
+        "2",
+        "viability",
+        "12",
+        "AU",
+        "donor-1"
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "A",
+      "dataset": "balanced",
+      "design": {
+        "experimental_unit_confirmed": true,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control",
+        "expected_technical_reps": 3
+      },
+      "interpretation": "Three technical readings per culture, two cultures per arm. Rows are not independent samples.",
+      "expected": {
+        "status": "pass",
+        "exit_code": 0,
+        "measurement_rows_read": 12,
+        "parseable_rows": 12,
+        "counts_are_provisional": false,
+        "findings": [],
+        "group_summary": [
+          {
+            "analyte": "viability",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 6,
+            "technical_repeats_per_sample": [
+              3,
+              3
+            ]
+          },
+          {
+            "analyte": "viability",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 6,
+            "technical_repeats_per_sample": [
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "dataset": "balanced",
+      "design": {
+        "experimental_unit_confirmed": false,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control",
+        "expected_technical_reps": 3
+      },
+      "interpretation": "Identical bytes to A but no independently confirmed unit; do not infer from IDs.",
+      "expected": {
+        "status": "blocked",
+        "exit_code": 2,
+        "measurement_rows_read": 12,
+        "parseable_rows": 12,
+        "counts_are_provisional": true,
+        "findings": [
+          [
+            "experimental_unit_unconfirmed",
+            "blocker"
+          ]
+        ],
+        "group_summary": [
+          {
+            "analyte": "viability",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 6,
+            "technical_repeats_per_sample": [
+              3,
+              3
+            ]
+          },
+          {
+            "analyte": "viability",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 6,
+            "technical_repeats_per_sample": [
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "dataset": "unequal",
+      "design": {
+        "experimental_unit_confirmed": true,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control"
+      },
+      "interpretation": "Variable technical counts permitted by actual study; do not invent a fixed repeat requirement. Warning is useful, not automatic failure.",
+      "expected": {
+        "status": "pass",
+        "exit_code": 0,
+        "measurement_rows_read": 8,
+        "parseable_rows": 8,
+        "counts_are_provisional": false,
+        "findings": [
+          [
+            "unequal_technical_repeats",
+            "warning"
+          ]
+        ],
+        "group_summary": [
+          {
+            "analyte": "viability",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              1,
+              3
+            ]
+          },
+          {
+            "analyte": "viability",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "dataset": "unequal",
+      "design": {
+        "experimental_unit_confirmed": true,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control",
+        "expected_technical_reps": 2
+      },
+      "interpretation": "Identical bytes to C, but study explicitly planned exactly two repeats per culture; two departures need review.",
+      "expected": {
+        "status": "blocked",
+        "exit_code": 2,
+        "measurement_rows_read": 8,
+        "parseable_rows": 8,
+        "counts_are_provisional": true,
+        "findings": [
+          [
+            "unequal_technical_repeats",
+            "warning"
+          ],
+          [
+            "unexpected_technical_repeats",
+            "blocker"
+          ],
+          [
+            "unexpected_technical_repeats",
+            "blocker"
+          ]
+        ],
+        "group_summary": [
+          {
+            "analyte": "viability",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              1,
+              3
+            ]
+          },
+          {
+            "analyte": "viability",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "dataset": "repeated_endpoints",
+      "design": {
+        "experimental_unit_confirmed": true,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control",
+        "expected_technical_reps": 2
+      },
+      "interpretation": "The same four cultures measured at both 24h and 48h. Candidate counts are per analyte/timepoint, never summed; repeated-measures modeling is outside scope.",
+      "expected": {
+        "status": "pass",
+        "exit_code": 0,
+        "measurement_rows_read": 16,
+        "parseable_rows": 16,
+        "counts_are_provisional": false,
+        "findings": [],
+        "group_summary": [
+          {
+            "analyte": "t24",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          },
+          {
+            "analyte": "t24",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          },
+          {
+            "analyte": "t48",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          },
+          {
+            "analyte": "t48",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "dataset": "paired",
+      "design": {
+        "experimental_unit_confirmed": true,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control",
+        "expected_technical_reps": 2,
+        "paired_groups": [
+          "control",
+          "treated"
+        ]
+      },
+      "interpretation": "Two matched donor sets with control/treated cultures, measured twice per culture. Candidate cultures per arm are two, not four rows or four independent donors; analysis must honor pairing.",
+      "expected": {
+        "status": "pass",
+        "exit_code": 0,
+        "measurement_rows_read": 8,
+        "parseable_rows": 8,
+        "counts_are_provisional": false,
+        "findings": [],
+        "group_summary": [
+          {
+            "analyte": "viability",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          },
+          {
+            "analyte": "viability",
+            "group": "treated",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "dataset": "missing_partner",
+      "design": {
+        "experimental_unit_confirmed": true,
+        "expected_groups": [
+          "control",
+          "treated"
+        ],
+        "reference_group": "control",
+        "expected_technical_reps": 2,
+        "paired_groups": [
+          "control",
+          "treated"
+        ]
+      },
+      "interpretation": "Both groups present but donor-2 has no treated partner. No minimum n asserted, so pairing alone blocks.",
+      "expected": {
+        "status": "blocked",
+        "exit_code": 2,
+        "measurement_rows_read": 6,
+        "parseable_rows": 6,
+        "counts_are_provisional": true,
+        "findings": [
+          [
+            "incomplete_or_ambiguous_pair",
+            "blocker"
+          ]
+        ],
+        "group_summary": [
+          {
+            "analyte": "viability",
+            "group": "control",
+            "candidate_n": 2,
+            "measurement_rows": 4,
+            "technical_repeats_per_sample": [
+              2,
+              2
+            ]
+          },
+          {
+            "analyte": "viability",
+            "group": "treated",
+            "candidate_n": 1,
+            "measurement_rows": 2,
+            "technical_repeats_per_sample": [
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
