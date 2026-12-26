@@ -58,6 +58,10 @@ Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 mean
 
 Copy `skills/assayguard` to your Codex skills directory or use a supported [Agent Skills](https://agentskills.io/) installation workflow. For the open `skills` CLI (Node.js 22.20+), run `npx skills add minzhebu0429-max/assayguard --skill assayguard` in your project after reviewing source. Invoke `$assayguard` with a long-format assay table, explicitly state the independent experimental unit and planned conditions. The skill uses the bundled script before plotting and statistics.
 
+## Study-design walkthrough
+
+[Seven reproducible synthetic scenarios](docs/synthetic-challenge.md) show why identical table bytes can pass or be blocked under different explicitly declared study designs; compare technical repeats, unconfirmed independence, repeated timepoints and incomplete pairs. These are self-authored scenario checks, not a real-world accuracy benchmark.
+
 ## Worked example: why pooled groups can hide a batch problem
 
 [Read the synthetic batch-confounding example](docs/batch-confounding.md) and [actual audit report](docs/batch-audit.json). When the planned design requires both groups in every batch, explicitly opt into `require_groups_per_experiment` to identify missing within-batch controls; it does not assume every study uses that design.
