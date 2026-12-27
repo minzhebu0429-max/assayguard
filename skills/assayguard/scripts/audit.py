@@ -17,6 +17,15 @@ ALLOWED = {"experimental_unit_confirmed", "expected_groups", "reference_group",
            "require_groups_per_experiment"}
 
 
+def no_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate design key: {key}")
+        result[key] = value
+    return result
+
+
 def validate_spec(spec):
     if not isinstance(spec, dict) or set(spec) - ALLOWED:
         raise ValueError("spec must be an object with only documented keys")
@@ -119,6 +128,8 @@ def audit(raw, spec=None):
                 sample_pairs[(exp, sid, analyte)].add(pair)
     if not accepted:
         issue("no_valid_measurements")
+    elif spec.get("paired_groups") and not any(group in spec["paired_groups"] for _, group in observed):
+        issue("paired_groups_not_observed", groups=sorted(spec["paired_groups"]))
     for sample, groups in sorted(sample_groups.items()):
         if len(groups) > 1:
             issue("sample_group_conflict", sample=list(sample), groups=sorted(groups))
@@ -191,7 +202,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         raw = args.csv_file.read_bytes()
-        spec = json.loads(args.spec.read_text(encoding="utf-8-sig")) if args.spec else None
+        spec = json.loads(args.spec.read_text(encoding="utf-8-sig"),
+                          object_pairs_hook=no_duplicate_keys) if args.spec else None
         result = audit(raw, spec)
         payload = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
         if args.out:

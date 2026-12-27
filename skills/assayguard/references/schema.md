@@ -14,7 +14,7 @@ Extra columns are preserved in the source but ignored by this version. Empty IDs
 
 ## JSON design
 
-Optional top-level object, accepted keys only:
+Optional top-level object, accepted keys only. Duplicate JSON keys are rejected rather than silently taking the last value:
 
 ```json
 {
@@ -28,7 +28,7 @@ Optional top-level object, accepted keys only:
 }
 ```
 
-Only set experimental_unit_confirmed after the researcher has established that (experiment_id, sample_id) is the right independent unit for the inference. It is an explicit assertion, not inferred from the file. expected_groups/reference_group are verified per analyte. Expected technical reps is an exact planned count per sample/analyte, not a license to discard measurements. Minimum n is a user-defined screening threshold, not a power analysis. Omit pairing for an unpaired or unknown design. If the researcher confirms every batch must include all conditions or its own control, set require_groups_per_experiment to true. This additionally checks each experiment/analyte combination and catches pooled group coverage that masks missing conditions or controls in an individual batch. It cannot identify an entire missing experiment or an unrecorded analyte; compare acquisition logs separately. The default is false because not every study uses within-batch controls. Unexpected treatment levels and missing planned groups block; unknown design or an unconfirmed unit also blocks downstream inference. Counts in an audit with blockers are provisional.
+Only set experimental_unit_confirmed after the researcher has established that (experiment_id, sample_id) is the right independent unit for the inference. It is an explicit assertion, not inferred from the file. expected_groups/reference_group are verified per analyte. Expected technical reps is an exact planned count per sample/analyte, not a license to discard measurements. Minimum n is a user-defined screening threshold, not a power analysis. Omit pairing for an unpaired or unknown design. If paired_groups are declared but no valid measurement from any of those groups appears in the table, the audit blocks; unrelated analytes/groups are not forced to pair unless other declared design rules require them. If the researcher confirms every batch must include all conditions or its own control, set require_groups_per_experiment to true. This additionally checks each experiment/analyte combination and catches pooled group coverage that masks missing conditions or controls in an individual batch. It cannot identify an entire missing experiment or an unrecorded analyte; compare acquisition logs separately. The default is false because not every study uses within-batch controls. Unexpected treatment levels and missing planned groups block; unknown design or an unconfirmed unit also blocks downstream inference. Counts in an audit with blockers are provisional.
 
 Exit 0: no blocking findings (warnings may remain). Exit 2: audit completed with blocked findings. Exit 1: invalid file, schema or spec, or output failure. Reports are JSON, contain identifiers and row numbers, and should be handled as research data. SHA-256 fingerprints bytes, not authenticity or authorship. No automatic normalization, deduplication, exclusion, p-values, or data upload.
 

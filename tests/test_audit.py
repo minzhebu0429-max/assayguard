@@ -61,6 +61,25 @@ class AuditTests(unittest.TestCase):
         self.assertIn("unexpected_technical_repeats",codes(audit(raw(*self.rows),dict(self.confirm,expected_technical_reps=2))))
     def test_pair_present(self):
         self.assertEqual(audit(raw(*self.rows),dict(self.confirm,paired_groups=["c","t"]))["status"],"pass")
+    def test_declared_paired_groups_not_observed(self):
+        data=raw("e,s1,vehicle,1,x,1,AU,p1","e,s2,dose,1,x,2,AU,p1")
+        report=audit(data,dict(self.confirm,paired_groups=["t","c"]))
+        self.assertEqual(report["status"],"blocked")
+        self.assertTrue(report["counts_are_provisional"])
+        self.assertEqual(report["findings"], [{"code":"paired_groups_not_observed", "severity":"blocker", "groups":["c","t"]}])
+    def test_paired_groups_with_unrelated_analyte(self):
+        data=raw(*self.rows,"e,s3,unrelated,1,y,1,AU,")
+        report=audit(data,dict(self.confirm,paired_groups=["c","t"]))
+        self.assertEqual(report["status"],"pass")
+    def test_declared_paired_measurement_missing_pair_id(self):
+        data=raw("e,s1,c,1,x,1,AU,","e,s2,t,1,x,2,AU,")
+        result=audit(data,dict(self.confirm,paired_groups=["c","t"]))
+        self.assertEqual(result["status"],"blocked")
+        self.assertEqual(codes(result),{"missing_pair_id"})
+    def test_no_valid_measurements_not_duplicate_pair_absence(self):
+        data=raw("e,s1,c,1,x,missing,AU,p1")
+        result=audit(data,dict(self.confirm,paired_groups=["c","t"]))
+        self.assertEqual(codes(result),{"invalid_numeric_value","no_valid_measurements"})
     def test_incomplete_pair(self):
         self.assertIn("incomplete_or_ambiguous_pair",codes(audit(raw(self.rows[0]),dict(self.confirm,paired_groups=["c","t"]))))
     def test_multiple_samples_per_pair(self):
@@ -84,6 +103,21 @@ class AuditTests(unittest.TestCase):
         b=raw(*self.rows)
         self.assertEqual(audit(b,self.confirm),audit(b,self.confirm))
         self.assertEqual(audit(b,self.confirm)["input_sha256"],hashlib.sha256(b).hexdigest())
+    def test_cli_rejects_duplicate_design_keys(self):
+        with tempfile.TemporaryDirectory() as d:
+            design=Path(d)/"design.json"
+            dest=Path(d)/"report.json"
+            command=[sys.executable,str(SCRIPT),str(ROOT/"examples"/"clean.csv"),"--spec",str(design),"--out",str(dest)]
+            for value,key in (("{\"experimental_unit_confirmed\":false,\"experimental_unit_confirmed\":true}","experimental_unit_confirmed"),
+                              ("{\"experimental_unit_confirmed\":{\"x\":false,\"x\":true}}","x")):
+                design.write_text(value,encoding="utf-8")
+                result=subprocess.run(command,capture_output=True,text=True)
+                self.assertEqual(result.returncode,1)
+                self.assertIn(f"Duplicate design key: {key}",result.stderr)
+                self.assertFalse(dest.exists())
+            design.write_text(json.dumps(self.confirm),encoding="utf-8")
+            self.assertEqual(subprocess.run(command,capture_output=True).returncode,0)
+            self.assertEqual(json.loads(dest.read_text())["status"],"pass")
     def test_examples_cli_and_no_overwrite(self):
         design=ROOT/"examples"/"design.json"
         for example,expected in [("clean.csv",0),("problem.csv",2)]:

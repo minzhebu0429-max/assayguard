@@ -39,6 +39,12 @@ const run=async html=>{
  lang("en");check(fields.sample_id.select.value==="0"&&fields.sample_id.select.children[0].textContent==="Choose source column","language toggle preserves chosen mapping");
  check(ids["map-confirm"].checked===false&&ids["confirm"].checked===false,"language toggle cannot confirm mapping or independence");
  let req=ids.run.onclick(), p=pending.shift();p.resolve({ok:false,json:async()=>({error:"Raw backend error"})});await req;lang("zh-CN");check(ids.report.children[0].textContent==="审计失败（原始错误）：Raw backend error","backend error preserved with Chinese context");check(ids.download.disabled,"failed report remains non-downloadable");
+ const finding={code:"paired_groups_not_observed",severity:"blocker",groups:["control","treated"]};
+ const blocked={...report,status:"blocked",blockers:1,counts_are_provisional:true,findings:[finding]};
+ let pairReq=ids.run.onclick(),pairResponse=pending.shift();pairResponse.resolve({ok:true,json:async()=>blocked});await pairReq;
+ check(all.some(x=>x.textContent==="未观察到任何声明的配对组别 · 阻断"),"missing declared paired groups shown in Chinese");
+ lang("en");check(all.some(x=>x.textContent==="None of the declared paired groups observed · blocker"),"missing declared paired groups shown in English");
+ check(runtime.getReport()===blocked&&JSON.stringify(blocked.findings[0])===JSON.stringify(finding),"new finding preserved unchanged in JSON report");
  return checks;
 };
 run(fs.readFileSync(process.argv[2]||path.resolve(__dirname,"../web/index.html"),"utf8")).then(results=>{for(const line of results)console.log("PASS: "+line)}).catch(e=>{console.error(e);process.exitCode=1});
