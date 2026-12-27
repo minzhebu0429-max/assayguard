@@ -36,6 +36,8 @@ npx skills add minzhebu0429-max/assayguard --skill assayguard
 
 ## 96 孔板读数矩阵：按孔位转成长表
 
+[下载中英双语 Excel 试用模板](examples/AssayGuard-96well-pilot.xlsx)，合成示例与空白孔板/孔位映射表分开。各数据表单独另存为 UTF-8 逗号分隔 CSV；程序并不直接读取 XLSX。已实际用 LibreOffice 导出 CSV 并复现保留 8、排除 1、未规划空孔 87。仍须单独确认独立实验单位。
+
 [标准 96 孔 CSV/TSV 转换工具](docs/map-plate96.md)及[完整合成矩阵](examples/plate96-matrix.csv)、[孔位映射示例](examples/plate96-map.csv)已提供。明确实际孔位对应的样本、组别和技术重复；每个非空孔必须映射或说明排除理由，保留原始测量值与 96 孔追溯。转表后再审计，绝不把每孔默认当成一个独立样本。本地浏览器已提供独立的96孔板转换面板：选取矩阵和孔映射文件，确认三个实验标识及映射，转换后核查完整清单，再将下载的长表 CSV 手动载入上方审计区。该功能不自动确认独立实验单位；也保留命令行入口。
 
 ## CLI / 智能助手

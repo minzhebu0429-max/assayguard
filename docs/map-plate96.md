@@ -6,6 +6,8 @@ CSV/TSV matrix. It produces an AssayGuard-compatible long CSV and a transparent
 manifest. It never guesses biological replicates, groups, blank roles or sample
 IDs from well positions.
 
+For Excel users, the [bilingual starter workbook](../examples/AssayGuard-96well-pilot.xlsx) separates the original synthetic example from empty input sheets. Export one matrix and one well-map sheet individually to UTF-8 comma-delimited CSV, preserving values and field counts. The included example was exported using LibreOffice and independently matched the original CSV fields and expected mapping counts. Native Excel export on the user's device has not been tested. AssayGuard does not read XLSX directly.
+
 ## 1. Prepare the matrix
 
 UTF-8 (optional BOM), comma-separated by default; specify `--delimiter tab`
