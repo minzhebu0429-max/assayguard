@@ -48,10 +48,33 @@ async (html, patched)=>{
  request=audit();resolve();await request;
  check(!ids.download.disabled&&runtime.getReport().spec.expected_technical_reps===3&&runtime.getReport().status==='blocked','fresh rerun reflects 3 planned repeats');
  for(const id of ['grp','ref','minn','pair','batch']){
-  const e=ids[id];if(id==='batch')e.checked=true;else e.value='changed';e.fire(id==='batch'?'change':'input');
+  const e=ids[id];if(id==='batch')e.checked=true;else e.value=id==='minn'?'4':'changed';e.fire(id==='batch'?'change':'input');
   check(ids.download.disabled&&runtime.getReport()===null,'control '+id+' invalidates report');
   // Avoid relying on equivalent design conditions in mock, merely complete audit.
   request=audit();resolve();await request;
+ }
+ for (const [id,key] of [['reps','expected_technical_reps'],['minn','minimum_biological_n']]) {
+  await runtime.sample('/clean.csv');
+  const e=ids[id];
+  let focused=false;
+  e.focus=()=>{focused=true};
+  e.value='';e.validity={badInput:true};e.fire('input');
+  request=audit();
+  check(!pending.length,id+' unfinished input never starts an audit');
+  await request;
+  check(focused&&ids.report.children[0].textContent.includes('No audit was run.')&&
+        ids.download.disabled&&runtime.getReport()===null&&!ids.run.disabled,id+' invalid input focuses field and leaves no report');
+  e.validity={badInput:false};e.fire('input');
+  request=audit();check(!Object.hasOwn(pending[0].req.spec,key),id+' intentionally blank remains optional');
+  resolve();await request;
+  for (const invalid of ['0','1.5','9007199254740993']) {
+   e.value=invalid;e.fire('input');request=audit();
+   check(!pending.length&&ids.download.disabled,id+' rejects '+invalid+' before submission');
+   await request;
+  }
+  e.value='4';e.fire('input');request=audit();
+  check(pending[0].req.spec[key]===4,id+' corrected integer reaches the audit');
+  resolve();await request;
  }
  return asserts;
 }
