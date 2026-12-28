@@ -6,9 +6,9 @@
 
 ## 30 秒体验：无需安装 Python
 
-打开[交互演示 HTML](docs/quick-demo.html)，在 GitHub 页面点击 Download raw file 下载后，用浏览器打开。演示使用实际程序运行生成的合成案例结果，不上传数据、不追踪用户。
+直接[打开中文版在线演示](https://minzhebu0429-max.github.io/assayguard/quick-demo.zh-CN.html) · [English demo](https://minzhebu0429-max.github.io/assayguard/)。无需下载、注册或上传数据。演示回放两份合成案例的真实审计结果，不审计您自己的数据、不追踪用户。两个在线链接均已在桌面 Chrome 实测；完全相同的发布版 HTML 也通过 Chromium 小屏和触屏模拟测试，尚未在实体手机实测。
 
-也可直接[打开中文版在线演示](https://minzhebu0429-max.github.io/assayguard/quick-demo.zh-CN.html)（桌面浏览器已实测；无需下载、注册或上传；手机尚未实测）。如无法联网，可下载[中文版 HTML](docs/quick-demo.zh-CN.html)离线体验。
+如无法联网，可在 GitHub 页面点击 Download raw file 下载[中文版 HTML](docs/quick-demo.zh-CN.html)或[英文版 HTML](docs/quick-demo.html)，用浏览器离线打开。
 
 Codex 用户可以安装完整 Skill：
 
