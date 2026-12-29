@@ -60,6 +60,10 @@ Exit 0 means structurally clear; 2 means blockers in the completed audit; 1 mean
 
 Copy `skills/assayguard` to your Codex skills directory or use a supported [Agent Skills](https://agentskills.io/) installation workflow. For the open `skills` CLI (Node.js 22.20+), run `npx skills add minzhebu0429-max/assayguard --skill assayguard` in your project after reviewing source. Invoke `$assayguard` with a long-format assay table, explicitly state the independent experimental unit and planned conditions. The skill uses the bundled script before plotting and statistics.
 
+## Optional: compare against an independent acquisition plan
+
+[Exact measurement coverage](docs/check-plan.md) is a separate CLI check when a complete expected list was established independently of the observed table. It catches an entirely missing batch or a replaced sample even when group counts and technical-repeat counts appear valid. It compares exact identities and groups, not data values; run the structural audit separately. Three bundled synthetic cases show both matches and blockers. No automatic plan reconstruction or data modification.
+
 ## Study-design walkthrough
 
 [Seven reproducible synthetic scenarios](docs/synthetic-challenge.md) show why identical table bytes can pass or be blocked under different explicitly declared study designs; compare technical repeats, unconfirmed independence, repeated timepoints and incomplete pairs. These are self-authored scenario checks, not a real-world accuracy benchmark.
@@ -78,4 +82,4 @@ Copy `skills/assayguard` to your Codex skills directory or use a supported [Agen
 
 ## Project status
 
-Early-stage prototype; 60 Python tests (including 96-well conversion and local HTTP interface checks) and 58 JavaScript UI regression assertions cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.
+Early-stage prototype; 73 Python tests (including 96-well conversion and local HTTP interface checks) and 58 JavaScript UI regression assertions cover structured data integrity rather than clinical or biological validity. [Contributions](CONTRIBUTING.md) with small synthetic failing CSVs and reproducible bug reports are welcome. [Share trial feedback or report an issue](https://github.com/minzhebu0429-max/assayguard/issues/new/choose). The project is AI-assisted; artifacts and software tests should be assessed directly. No claim of external adoption or independent scientific validation.

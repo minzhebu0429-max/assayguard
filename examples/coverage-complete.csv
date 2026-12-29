@@ -1,0 +1,17 @@
+experiment_id,sample_id,analyte,technical_rep,group,value,unit
+batch-A,culture-1,viability,1,control,0.20,AU
+batch-A,culture-1,viability,2,control,0.20,AU
+batch-A,culture-1,fluorescence,1,control,0.20,AU
+batch-A,culture-1,fluorescence,2,control,0.20,AU
+batch-A,culture-2,viability,1,treated,0.20,AU
+batch-A,culture-2,viability,2,treated,0.20,AU
+batch-A,culture-2,fluorescence,1,treated,0.20,AU
+batch-A,culture-2,fluorescence,2,treated,0.20,AU
+batch-B,culture-1,viability,1,control,0.20,AU
+batch-B,culture-1,viability,2,control,0.20,AU
+batch-B,culture-1,fluorescence,1,control,0.20,AU
+batch-B,culture-1,fluorescence,2,control,0.20,AU
+batch-B,culture-2,viability,1,treated,0.20,AU
+batch-B,culture-2,viability,2,treated,0.20,AU
+batch-B,culture-2,fluorescence,1,treated,0.20,AU
+batch-B,culture-2,fluorescence,2,treated,0.20,AU
